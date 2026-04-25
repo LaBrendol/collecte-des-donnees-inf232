@@ -1,1 +1,6 @@
-flask psycopg2-binary pandas plotlyb gunicorn python-dotenv
+flask 
+psycopg2-binary 
+pandas 
+plotly 
+gunicorn 
+python-dotenv
