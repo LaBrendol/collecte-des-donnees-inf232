@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="form-container">
+    <h2>📝 Formulaire de Collecte</h2>
+    <p>Impact d'Internet sur la Performance Académique des Étudiants</p>
+
+    <form action="{{ url_for('soumettre') }}" method="POST">
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Âge</label>
+                <input type="number" name="age" 
+                min="15" max="40" required>
+            </div>
+            <div class="form-group">
+                <label>Sexe</label>
+                <select name="sexe" required>
+                    <option value="">-- Choisir --</option>
+                    <option value="Masculin">Masculin</option>
+                    <option value="Féminin">Féminin</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Lieu de résidence</label>
+                <input type="text" 
+                name="lieu_residence" required>
+            </div>
+            <div class="form-group">
+                <label>Filière</label>
+                <select name="filiere" required>
+                    <option value="">-- Choisir --</option>
+                    <option value="Informatique">Informatique</option>
+                    <option value="Mathématique">Mathématique</option>
+                    <option value="Physique">Physique</option>
+                    <option value="Chimie">Chimie</option>
+                    <option value="Biologie">Biologie</option>
+                    <option value="Autre">Autre</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Opérateur</label>
+                <select name="operateur" required>
+                    <option value="">-- Choisir --</option>
+                    <option value="Orange">Orange</option>
+                    <option value="MTN">MTN</option>
+                    <option value="Camtel">Camtel</option>
+                    <option value="Orange & MTN">Orange & MTN</option>
+                    <option value="Autre">Autre</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Internet vous aide-t-il dans vos études ?</label>
+                <select name="internet_aide" required>
+                    <option value="">-- Choisir --</option>
+                    <option value="Oui">Oui</option>
+                    <option value="Non">Non</option>
+                    <option value="Parfois">Parfois</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Dépense mensuelle (FCFA)</label>
+                <input type="number" 
+                name="depense" min="0" required>
+            </div>
+            <div class="form-group">
+                <label>Volume utilisé (Go/mois)</label>
+                <input type="number" 
+                name="volume_go" min="0" 
+                step="0.5" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Temps en ligne (h/jour)</label>
+                <input type="number" 
+                name="temps_ligne" min="0" 
+                max="24" step="0.5" required>
+            </div>
+            <div class="form-group">
+                <label>Activité principale</label>
+                <select name="activite" required>
+                    <option value="">-- Choisir --</option>
+                    <option value="Etude/Recherche">
+                        Étude / Recherche</option>
+                    <option value="Réseaux sociaux">
+                        Réseaux sociaux</option>
+                    <option value="Divertissement">
+                        Divertissement</option>
+                    <option value="Streaming/jeux">
+                        Streaming / Jeux</option>    
+                    <option value="Communication">
+                        Communication</option>
+                    <option value="Autre">Autre</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Performance académique</label>
+            <select name="performance" required>
+                <option value="">-- Choisir --</option>
+                <option value="Excellent">Excellent</option>
+                <option value="Bien">Bien</option>
+                <option value="Assez Bien">Assez Bien</option>
+                <option value="Passable">Passable</option>
+                <option value="Médiocre">Médiocre</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-submit">
+            💾 Enregistrer les données
+        </button>
+
+    </form>
+</div>
+
+{% endblock %}

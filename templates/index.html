@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="hero">
+    <h1>🎓 EduData</h1>
+    <h2>Impact d'Internet sur la Performance Académique des Étudiants</h2>
+    <p>
+        Cette application collecte et analyse les données 
+        sur l'utilisation d'Internet par les étudiants 
+        et son impact sur leurs performances académiques.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="{{ url_for('formulaire') }}" class="btn-primary">
+            📝 Remplir le Formulaire
+        </a>
+        <a href="{{ url_for('dashboard') }}" class="btn-secondary">
+            📊 Voir le Dashboard
+        </a>
+    </div>
+</div>
+
+<div class="features">
+    <div class="feature-card">
+        <h3>📝 Collecte</h3>
+        <p>Formulaire complet sur l'utilisation d'Internet</p>
+    </div>
+    <div class="feature-card">
+        <h3>📊 Analyse</h3>
+        <p>Statistiques descriptives automatiques</p>
+    </div>
+    <div class="feature-card">
+        <h3>📈 Visualisation</h3>
+        <p>Graphiques interactifs en temps réel</p>
+    </div>
+    <div class="feature-card">
+        <h3>💾 Export</h3>
+        <p>Téléchargement des données en CSV</p>
+    </div>
+</div>
+
+{% endblock %}

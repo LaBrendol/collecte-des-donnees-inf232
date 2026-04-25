@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="merci-container">
+    <div class="merci-card">
+        <h1> Merci !</h1>
+        <h3>Vos données ont été enregistrées avec succès</h3>
+        <p>
+            Votre réponse contribue à l'analyse de 
+            l'impact d'Internet sur la performance 
+            académique des étudiants.
+        </p>
+
+        <div class="merci-buttons">
+            <a href="{{ url_for('formulaire') }}" 
+               class="btn-primary">
+                📝 Nouvelle réponse
+            </a>
+            <a href="{{ url_for('dashboard') }}" 
+               class="btn-secondary">
+                📊 Voir le Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

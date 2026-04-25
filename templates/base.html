@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduData — Impact Internet</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-brand">🎓 EduData</div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Accueil</a>
+            <a href="{{ url_for('formulaire') }}">Formulaire</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('export') }}">Export CSV</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <footer>
+        <p>© 2026 EduData — TP INF232 | Impact d'Internet sur la Performance Académique</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="dashboard-container">
+    <h2>📊 Dashboard — Analyse Descriptive</h2>
+
+    {% if stats %}
+
+    <!-- Statistiques générales -->
+    <div class="stats-cards">
+        <div class="stat-card">
+            <h3>👥 Total Réponses</h3>
+            <p class="stat-number">{{ stats.total }}</p>
+        </div>
+        <div class="stat-card">
+            <h3> Temps moyen en ligne</h3>
+            <p class="stat-number">{{ stats.moyenne_temps }}h</p>
+        </div>
+        <div class="stat-card">
+            <h3> Dépense moyenne</h3>
+            <p class="stat-number">{{ stats.moyenne_depense }} FCFA</p>
+        </div>
+        <div class="stat-card">
+            <h3> Performance fréquente</h3>
+            <p class="stat-number">{{ stats.mode_performance }}</p>
+        </div>
+        <div class="stat-card">
+            <h3> Filière fréquente</h3>
+            <p class="stat-number">{{ stats.mode_filiere }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>⬆️ Max temps en ligne</h3>
+            <p class="stat-number">{{ stats.max_temps }}h</p>
+        </div>
+        <div class="stat-card">
+            <h3>⬇️ Min temps en ligne</h3>
+            <p class="stat-number">{{ stats.min_temps }}h</p>
+        </div>
+    </div>
+
+    
+    <div class="graphs-grid">
+        <div class="graph-card">
+            {{ graph_sexe | safe }}
+        </div>
+        <div class="graph-card">
+            {{ graph_filiere | safe }}
+        </div>
+        <div class="graph-card">
+            {{ graph_perf | safe }}
+        </div>
+        <div class="graph-card">
+            {{ graph_temps | safe }}
+        </div>
+    </div>
+
+    
+    <div class="graph-full">
+        {{ graph_scatter | safe }}
+    </div>
+
+    
+    <div class="table-container">
+        <h3> Toutes les réponses</h3>
+        <a href="{{ url_for('export') }}" 
+           class="btn-primary">
+            💾 Télécharger CSV
+        </a>
+        <div class="table-scroll">
+            {{ tables | safe }}
+        </div>
+    </div>
+
+    {% else %}
+    <div class="no-data">
+        <h3> Aucune donnée disponible</h3>
+        <p>Remplissez d'abord le formulaire !</p>
+        <a href="{{ url_for('formulaire') }}" 
+           class="btn-primary">
+            📝 Remplir le formulaire
+        </a>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}
